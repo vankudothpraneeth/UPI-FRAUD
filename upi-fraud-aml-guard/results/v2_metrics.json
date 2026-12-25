@@ -1,0 +1,113 @@
+{
+  "data": {
+    "rows": 18704,
+    "fraud_rate": 0.0397,
+    "test_frauds": 183,
+    "note": "synthetic data, seed 42"
+  },
+  "v2_hybrid_table": {
+    "Rules only": {
+      "pr_auc": 0.5233,
+      "roc_auc": 0.8589,
+      "recall_at_1pct_fpr": 0.5738,
+      "precision_at_200_alerts": 0.445
+    },
+    "Logistic regression": {
+      "pr_auc": 0.9297,
+      "roc_auc": 0.9925,
+      "recall_at_1pct_fpr": 0.9235,
+      "precision_at_200_alerts": 0.795
+    },
+    "Gradient boosting (ML)": {
+      "pr_auc": 0.9918,
+      "roc_auc": 0.9993,
+      "recall_at_1pct_fpr": 0.9945,
+      "precision_at_200_alerts": 0.905
+    },
+    "Hybrid ML + rules": {
+      "pr_auc": 0.9895,
+      "roc_auc": 0.999,
+      "recall_at_1pct_fpr": 0.9891,
+      "precision_at_200_alerts": 0.905
+    }
+  },
+  "streaming": {
+    "events": 5612,
+    "p50_latency_ms": 0.968,
+    "p95_latency_ms": 2.667,
+    "p99_latency_ms": 66.594,
+    "throughput_txn_per_sec": 314.9,
+    "streaming_recall_at_1pct_fpr": 0.9891,
+    "max_abs_diff_vs_batch": 1.1102230246251565e-16
+  },
+  "mule_rings": {
+    "rings_detected": 3,
+    "rings_in_test_period": 4,
+    "rings_found": 3,
+    "ring_recall": 0.75,
+    "flagged_nodes": 21,
+    "node_precision": 1.0,
+    "node_recall": 0.7
+  },
+  "feedback_loop": {
+    "protocol": "cold-start base (first 20% of time); analyst labels from middle period; evaluated on final 30% (unseen)",
+    "labels_collected": 200,
+    "labelled_frauds": 185,
+    "eval_rows": 5612,
+    "eval_frauds": 183,
+    "before": {
+      "precision_at_100": 1.0,
+      "precision_at_200": 0.89,
+      "recall_at_1pct_fpr": 0.9727
+    },
+    "after": {
+      "precision_at_100": 1.0,
+      "precision_at_200": 0.9,
+      "recall_at_1pct_fpr": 0.9836
+    }
+  },
+  "adaptive_thresholds": {
+    "target_recall": 0.98,
+    "global_false_positives": 7,
+    "global_recall": 0.9836,
+    "adaptive_false_positives": 4,
+    "adaptive_recall": 0.9836,
+    "adaptive_k": 2.0,
+    "fp_reduction_pct": 42.9,
+    "note": "offsets from train legit history; base threshold oracle-matched to equal recall for comparison"
+  },
+  "interventions": {
+    "action_counts": {
+      "ALLOW": 5429,
+      "BLOCK": 122,
+      "COOLING-OFF HOLD": 50,
+      "STEP-UP AUTH": 11
+    },
+    "graduated": {
+      "assumed_prevented_inr": 4050448,
+      "legit_friction_inr": 260,
+      "net_inr": 4050188,
+      "legit_customers_touched": 4,
+      "frauds_intervened": 179
+    },
+    "binary_block_alerts": {
+      "assumed_prevented_inr": 4081763,
+      "legit_friction_inr": 200,
+      "net_inr": 4081563,
+      "legit_customers_touched": 1,
+      "frauds_intervened": 171
+    },
+    "assumptions": "step-up prevents 50% of fraud value, cooling-off 85%, block 98%; legit friction Rs.20/75/200 per touched customer; synthetic data"
+  },
+  "scam_context_ablation": {
+    "without_scam_context": {
+      "pr_auc": 0.9914,
+      "recall_at_1pct_fpr": 0.9945
+    },
+    "with_scam_context": {
+      "pr_auc": 0.9918,
+      "recall_at_1pct_fpr": 0.9945
+    },
+    "delta_pr_auc": 0.0004
+  }
+}
